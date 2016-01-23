@@ -1,4 +1,6 @@
-****Welcome to the Python_SI1145 wiki!
+****Welcome to the Python_SI114x and si1145 wiki!
+Python library for accessing the SI1145 temperature sensor on a Raspberry Pi.
+The si114x is a rewrite of the original code by THP-Joe and use a base class for the si1145 module which adds multiple functions including lux calculations, gain setting and interrupt control.  Code also include Docstrings see below.  Designed specifically to work with the Adafruit SI1145 sensors ----> https://www.adafruit.com/product/1777
 
 
 Help on module si114x:
@@ -7,17 +9,13 @@ NAME
     si114x
 
 DESCRIPTION
-    # Author: Joe Gutting
-    # With use of Adafruit SI1145 library for Arduino, Adafruit_GPIO.I2C & BMP Library by Tony DiCola
-    #
-    # Permission is hereby granted, free of charge, to any person obtaining a copy
-    # of this software and associated documentation files (the "Software"), to deal
-    # in the Software without restriction, including without limitation the rights
-    # to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-    # copies of the Software, and to permit persons to whom the Software is
-    # furnished to do so, subject to the following conditions:
-    #
-    # Modified by Khill NX7H
+  This is a modification of the THP-JOE/Python_SI1145 code to make it more appropriate as a base class for all the 1145-7 sensors.  
+
+It requires the  [Adafruit_Python_GPIO library](https://github.com/adafruit/Adafruit_Python_GPIO.git) 
+
+The original code was written by by Joe Gutting. It was modified by khill Nx7H and significant extra functionality added.  This includes code to set the gain, integration time, measuring intervals, set up interrupts and interrogate status registers.  It includes code to calculate Lux which is in fair agreement with the TSL2591 calculations.
+  
+Credit to Adafruit for their Arduino SI1145 library as well as their Adafruit GPIO I2C library. Also to Tony Dicola for his BMP python library which used as a template by Joe.
 
 CLASSES
     builtins.object
@@ -54,123 +52,9 @@ CLASSES
      |      (parameter, value)
      |  
      |  ----------------------------------------------------------------------
-     |  Data descriptors defined here:
-     |  
-     |  __dict__
-     |      dictionary for instance variables (if defined)
-     |  
-     |  __weakref__
-     |      list of weak references to the object (if defined)
-
-DATA
-    ALS_AUTO = 14
-    ALS_FORCE = 6
-    ALS_PAUSE = 10
-    BUSADDR = 2
-    GET_CAL = 18
-    NOP = 0
-    PARAM_ADCCOUNTER_511CLK = 112
-    PARAM_ADCMISC_RANGE_HI = 32
-    PARAM_ADCMISC_RANGE_NORM = 0
-    PARAM_ADCMUX_GRD_VOLT = 37
-    PARAM_ADCMUX_LARGEIR = 3
-    PARAM_ADCMUX_NO_DIODE = 6
-    PARAM_ADCMUX_SMALLIR = 0
-    PARAM_ADCMUX_TEMP = 101
-    PARAM_ADCMUX_VDD = 117
-    PARAM_ADCMUX_VIS = 2
-    PARAM_ALSENCODE = 6
-    PARAM_ALSIRADCGAIN = 30
-    PARAM_ALSIRADCMISC = 31
-    PARAM_ALSIRADCMUX = 14
-    PARAM_ALSIRADCOUNTER = 29
-    PARAM_ALSVISADCGAIN = 17
-    PARAM_ALSVISADCMISC = 18
-    PARAM_ALSVISADCOUNTER = 16
-    PARAM_AUXADCMUX = 15
-    PARAM_CHLIST = 1
-    PARAM_CHLIST_ENALSIR = 32
-    PARAM_CHLIST_ENALSVIS = 16
-    PARAM_CHLIST_ENAUX = 64
-    PARAM_CHLIST_ENPS1 = 1
-    PARAM_CHLIST_ENPS2 = 2
-    PARAM_CHLIST_ENPS3 = 4
-    PARAM_CHLIST_ENUV = 128
-    PARAM_I2CADDR = 0
-    PARAM_PS1ADCMUX = 7
-    PARAM_PS2ADCMUX = 8
-    PARAM_PS3ADCMUX = 9
-    PARAM_PSADCGAIN = 11
-    PARAM_PSADCMISC = 12
-    PARAM_PSADCMISC_PSMODE_PROX = 4
-    PARAM_PSADCMISC_PSMODE_RAW = 0
-    PARAM_PSADCOUNTER = 10
-    PARAM_PSENCODE = 5
-    PARAM_PSLED12SEL = 2
-    PARAM_PSLED12SEL_PS1LED1 = 1
-    PARAM_PSLED12SEL_PS1LED2 = 2
-    PARAM_PSLED12SEL_PS1LED3 = 4
-    PARAM_PSLED12SEL_PS1NONE = 0
-    PARAM_PSLED12SEL_PS2LED1 = 16
-    PARAM_PSLED12SEL_PS2LED2 = 32
-    PARAM_PSLED12SEL_PS2LED3 = 64
-    PARAM_PSLED12SEL_PS2NONE = 0
-    PARAM_PSLED3SEL = 3
-    PARAM_QUERY = 128
-    PARAM_SET = 160
-    PSALS_AUTO = 15
-    PSALS_FORCE = 7
-    PSALS_PAUSE = 11
-    PS_AUTO = 13
-    PS_FORCE = 5
-    PS_PAUSE = 9
-    REG_ALSIRDATA0 = 36
-    REG_ALSIRDATA1 = 37
-    REG_ALSVISDATA0 = 34
-    REG_ALSVISDATA1 = 35
-    REG_CHIPSTAT = 48
-    REG_COMMAND = 24
-    REG_HWKEY = 7
-    REG_INTCFG = 3
-    REG_INTCFG_INTMODE = 2
-    REG_INTCFG_INTOE = 1
-    REG_IRQEN = 4
-    REG_IRQEN_ALSEVERYSAMPLE = 1
-    REG_IRQEN_PS1EVERYSAMPLE = 4
-    REG_IRQEN_PS2EVERYSAMPLE = 8
-    REG_IRQEN_PS3EVERYSAMPLE = 16
-    REG_IRQMODE1 = 5
-    REG_IRQMODE2 = 6
-    REG_IRQSTAT = 33
-    REG_IRQSTAT_ALS = 1
-    REG_MEASRATE0 = 8
-    REG_MEASRATE1 = 9
-    REG_PARAMRD = 46
-    REG_PARAMWR = 23
-    REG_PARTID = 0
-    REG_PS1DATA0 = 38
-    REG_PS1DATA1 = 39
-    REG_PS2DATA0 = 40
-    REG_PS2DATA1 = 41
-    REG_PS3DATA0 = 42
-    REG_PS3DATA1 = 43
-    REG_PSLED21 = 15
-    REG_PSLED3 = 16
-    REG_PSRATE = 10
-    REG_RESPONSE = 32
-    REG_REVID = 1
-    REG_SEQID = 2
-    REG_UCOEFF0 = 19
-    REG_UCOEFF1 = 20
-    REG_UCOEFF2 = 21
-    REG_UCOEFF3 = 22
-    REG_UVINDEX0 = 44
-    REG_UVINDEX1 = 45
-    RESET = 1
-    SI1145_ADDR = 96
-
-FILE
+   FILE
     /home/pi/Python_SI1145/SI1145/si114x.py
+
 
 
 Help on module si1145:
@@ -182,7 +66,7 @@ CLASSES
     si114x.SI114X(builtins.object)
         SI1145
     
-    class SI1145(si114x.SI114X)'AcG': (6.33, -0.094, 0.96, 0, 96, 0.957), 'PC2405': (5.86...
+    class SI1145(si114x.SI114X)': 
      |  Method resolution order:
      |      SI1145
      |      si114x.SI114X
