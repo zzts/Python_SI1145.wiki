@@ -4,6 +4,8 @@
 ## The si114x is a rewrite of the original code by THP-Joe and used as a base class for the si1145 module which adds multiple functions including lux calculations, gain setting and interrupt control.  Code also include Docstrings see below.  Designed specifically to work with the Adafruit SI1145 sensors ----> https://www.adafruit.com/product/1777
 
 
+***
+
 Help on module si114x:
 
 NAME
@@ -60,6 +62,8 @@ CLASSES
    FILE
     /home/pi/Python_SI1145/SI1145/si114x.py
 
+
+***
 
 
 Help on module si1145:
