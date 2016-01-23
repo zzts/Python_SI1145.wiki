@@ -13,9 +13,11 @@ DESCRIPTION
 
 It requires the  [Adafruit_Python_GPIO library](https://github.com/adafruit/Adafruit_Python_GPIO.git) 
 
-The original code was written by by Joe Gutting. It was modified by khill Nx7H and significant extra functionality added.  This includes code to set the gain, integration time, measuring intervals, set up interrupts and interrogate status registers.  It includes code to calculate Lux which is in fair agreement with the TSL2591 calculations.
+The original code was written by by Joe Gutting. It was modified by khill Nx7H and documentation added.
   
-Credit to Adafruit for their Arduino SI1145 library as well as their Adafruit GPIO I2C library. Also to Tony Dicola for his BMP python library which used as a template by Joe.
+Credit to Adafruit for their Arduino SI1145 library as well as their Adafruit GPIO I2C library. Also to Tony Dicola for his BMP python library which used as a template by Joe. 
+
+The examples dir show example of usage
 
 CLASSES
     builtins.object
@@ -52,6 +54,8 @@ CLASSES
      |      (parameter, value)
      |  
      |  ----------------------------------------------------------------------
+
+   Contains register address, commands and default flags
    FILE
     /home/pi/Python_SI1145/SI1145/si114x.py
 
@@ -61,6 +65,11 @@ Help on module si1145:
 
 NAME
     si1145 - # by Khill NX7H
+
+DESCRIPTION
+     Expands the base code and adds code to set/read the gain, integration time, measuring intervals, set up interrupts and interrogate status registers.  It includes code calibrate noise level and to calculate lux which is in fair agreement with the TSL2591 calculations.  It uses SI114X class as a base class.  Examples of use are included in the self test code.  see the [Silicon Labs SI1145/46/47 data sheet](https://www.silabs.com/Support%20Documents/TechnicalDocs/Si1145-46-47.pdf) for description of registers and programming hints.
+
+Usable channel names: 'Vis', 'IR', 'PS1', 'Aux', 'UV'
 
 CLASSES
     si114x.SI114X(builtins.object)
@@ -114,7 +123,7 @@ CLASSES
      |      # returns contents of IntCFG and IRQENable register as a tuple
      |  
      |  readInt_stat(self)
-     |      # return Interupt status register
+     |      # return Interrupt status register
      |  
      |  readLux(self, coef=(5.41, -0.08), readdark=False)
      |      Returns Lux Calculation
