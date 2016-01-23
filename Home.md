@@ -1,7 +1,7 @@
 # ****Welcome to the Python_SI114x and si1145 wiki!
 
-## Python library for accessing the SI1145 temperature sensor on a Raspberry Pi.
-## The si114x is a rewrite of the original code by THP-Joe and used as a base class for the si1145 module which adds multiple functions including lux calculations, gain setting and interrupt control.  Code also include Docstrings see below.  Designed specifically to work with the Adafruit SI1145 sensors ----> https://www.adafruit.com/product/1777
+## ## Python library for accessing the SI1145 temperature sensor on a Raspberry Pi.
+## ## The si114x is a rewrite of the original code by THP-Joe. The si114x module makes a base class SI114X which works identically with the original SI1145 module. The si1145 module creates the 1145 class which inherits from the 114x and adds multiple functions including reading/setting gain, integration time, and other gain affecting parameters. It allow channel selection, and control and reading of interrupt registers, setting measuring rate, manual reads, changing I2C address, background noise calibration, gain correction and lux calculation. It includes extensive Docstring help available with help(xxx) in interactive mode.  Designed specifically to work with the Adafruit SI1145 sensors ----> https://www.adafruit.com/product/1777
 
 
 ***
@@ -20,7 +20,7 @@ The original code was written by by Joe Gutting. It was modified by khill Nx7H a
   
 Credit to Adafruit for their Arduino SI1145 library as well as their Adafruit GPIO I2C library. Also to Tony Dicola for his BMP python library which used as a template by Joe. 
 
-The examples dir show example of usage
+The examples directory shows example of usage
 
 CLASSES
     builtins.object
